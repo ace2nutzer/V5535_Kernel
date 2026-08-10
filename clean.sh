@@ -3,4 +3,4 @@
 N=$(nproc)
 
 make -j $N clean
-make -j $N distclean
+make -j $N mrproper

@@ -1,5 +1,8 @@
 #!/bin/bash
 
+set -e
+trap 'echo; echo FAILED; echo' ERR
+
 # Repack linux kernel debian packages with gzip compression.
 # This allows to install this kernel on old distros like Lubuntu 12.04.
 
@@ -27,3 +30,7 @@ zstd -d < control.tar.zst | gzip > control.tar.gz
 zstd -d < data.tar.zst | gzip > data.tar.gz
 ar -m -c -a sdsd $OUT/$LINUX_LIBC_DEV debian-binary control.tar.gz data.tar.gz
 rm -r /tmp/kernel
+
+echo
+echo DONE
+echo
