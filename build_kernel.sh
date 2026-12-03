@@ -25,9 +25,7 @@ make -j$N v5535_defconfig
 make -j$N $@ bindeb-pkg
 
 # cleanup
-if [ -f ../linux-upstream* ] ; then
-	rm ../linux-upstream*
-fi
+rm -f ../linux-upstream*
 
 echo
 echo DONE
