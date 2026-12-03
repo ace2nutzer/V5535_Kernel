@@ -32,6 +32,7 @@
 #define DEF_FREQUENCY_STEP_0			(1200000)
 #define DEF_FREQUENCY_STEP_1			(1600000)
 #define DEF_FREQUENCY_STEP_2			(2000000)
+#define DEF_FREQUENCY_STEP_3			(2001000)
 
 /*
  * Every sampling_rate, we check, if current idle time is less than 20%
@@ -55,8 +56,10 @@ static void od_update(struct cpufreq_policy *policy)
 		if (!dbs_data->boost) {
 			if (policy->cur == DEF_FREQUENCY_STEP_0)
 				requested_freq = DEF_FREQUENCY_STEP_1;
-			else
+			else if (policy->cur == DEF_FREQUENCY_STEP_1)
 				requested_freq = DEF_FREQUENCY_STEP_2;
+			else
+				requested_freq = DEF_FREQUENCY_STEP_3;
 
 			if (requested_freq > policy->max)
 				requested_freq = policy->max;
@@ -87,7 +90,9 @@ static void od_update(struct cpufreq_policy *policy)
 	/* Check for frequency decrease */
 	if (load < dbs_data->down_threshold) {
 
-		if (policy->cur >= DEF_FREQUENCY_STEP_2)
+		if (policy->cur == DEF_FREQUENCY_STEP_3)
+			requested_freq = DEF_FREQUENCY_STEP_2;
+		else if (policy->cur == DEF_FREQUENCY_STEP_2)
 			requested_freq = DEF_FREQUENCY_STEP_1;
 		else
 			requested_freq = DEF_FREQUENCY_STEP_0;

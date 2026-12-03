@@ -60,6 +60,7 @@ MODULE_PARM_DESC(tjmax, "TjMax value in degrees Celsius");
 #define FREQ_STEP_0		(1200000)
 #define FREQ_STEP_1		(1600000)
 #define FREQ_STEP_2		(2000000)
+#define FREQ_STEP_3		(2001000)
 
 static int cpu_dvfs_max_temp_user = 90;
 static unsigned int cpu_dvfs_sleep_time_ms = 40;
@@ -676,7 +677,9 @@ static int cpu_dvfs_kthread(void *null)
 			freq = FREQ_STEP_0;
 
 		} else if (cpu_temp >= cpu_dvfs_max_temp_cal) {
-			if (cpu_dvfs_limit_freq >= FREQ_STEP_2)
+			if (cpu_dvfs_limit_freq == FREQ_STEP_3)
+				freq = FREQ_STEP_2;
+			else if (cpu_dvfs_limit_freq == FREQ_STEP_2)
 				freq = FREQ_STEP_1;
 			else if (cpu_dvfs_limit_freq == FREQ_STEP_1)
 				freq = FREQ_STEP_0;
@@ -686,6 +689,8 @@ static int cpu_dvfs_kthread(void *null)
 				freq = FREQ_STEP_1;
 			else if (cpu_dvfs_limit_freq == FREQ_STEP_1)
 				freq = FREQ_STEP_2;
+			else if (cpu_dvfs_limit_freq == FREQ_STEP_2)
+				freq = FREQ_STEP_3;
 		}
 
 		prev_temp = cpu_temp;
