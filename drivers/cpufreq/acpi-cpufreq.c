@@ -602,7 +602,14 @@ static const struct dmi_system_id sw_any_bug_dmi_table[] = {
 			DMI_MATCH(DMI_PRODUCT_NAME, "X6DLP"),
 		},
 	},
-	{ }
+	{
+		.callback = sw_any_bug_found,
+		.ident = "FUJITSU SIEMENS ESPRIMO Mobile V5535",
+		.matches = {
+			DMI_MATCH(DMI_SYS_VENDOR, "FUJITSU SIEMENS"),
+			DMI_MATCH(DMI_PRODUCT_NAME, "ESPRIMO Mobile V5535"),
+		},
+	}
 };
 
 static int acpi_cpufreq_blacklist(struct cpuinfo_x86 *c)
