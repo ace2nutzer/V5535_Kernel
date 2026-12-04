@@ -24,7 +24,7 @@
 #define MICRO_FREQUENCY_UP_THRESHOLD		(85)
 #define MIN_FREQUENCY_UP_THRESHOLD		(40)
 #define MAX_FREQUENCY_UP_THRESHOLD		(100)
-#define IO_IS_BUSY				(0)
+#define IO_IS_BUSY				(1)
 #define IGNORE_NICE_LOAD			(0)
 #define DOWN_THRESHOLD_MARGIN			(25)
 #define DEF_BOOST				(1)
